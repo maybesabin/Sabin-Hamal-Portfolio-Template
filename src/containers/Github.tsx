@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { fadeIn } from "@/utils/animation";
 import { useQuery } from "@tanstack/react-query";
+import { githubUsername } from "@/data/data";
 
 const Github = () => {
     const [isClient, setIsClient] = useState(false);
@@ -17,12 +18,11 @@ const Github = () => {
         });
     }, []);
 
-    const username = "maybesabin";
-    const url = `https://github.com/${username}`;
+    const url = `https://github.com/${githubUsername}`;
 
     const fetchContributions = async (): Promise<number> => {
         const response = await axios.get(
-            `https://github-contributions-api.jogruber.de/v4/${username}`
+            `https://github-contributions-api.jogruber.de/v4/${githubUsername}`
         );
         return response.data?.total?.["2025"] || 0;
     };
@@ -32,7 +32,7 @@ const Github = () => {
         isLoading,
         isError
     } = useQuery({
-        queryKey: ["githubContributions", username],
+        queryKey: ["githubContributions", githubUsername],
         queryFn: fetchContributions,
         staleTime: 1000 * 60 * 5,
         retry: 1 // retry once on failure

@@ -1,4 +1,3 @@
-import connectToDb from "@/lib/db";
 import { handleError } from "@/utils/handleError";
 import { NextResponse } from "next/server";
 
@@ -10,8 +9,6 @@ const getTodayDate = () => {
 
 export async function GET() {
     try {
-        await connectToDb();
-
         const today = getTodayDate();
 
         // Encode API key for Basic Auth

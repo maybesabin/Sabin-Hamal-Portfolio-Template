@@ -1,50 +1,17 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { fadeIn, fadeUp } from "../utils/animation"
+import { fadeIn } from "../utils/animation"
 import { ArrowUpRight } from "lucide-react"
+import { projects } from "@/data/data"
+import DivWrapper from "@/components/div-wrapper"
 
 const Projects = () => {
-
-    const projects = [
-        {
-            title: "Sabin UI",
-            description: "A UI library for React & vanilla JavaScript",
-            icon: "✨",
-            sourceCode: "https://github.com/maybesabin/SabinUI",
-            livePreview: "https://sabinui.vercel.app/"
-        },
-        {
-            title: "Revertex",
-            description: "A modern animated agency landing page",
-            icon: "🔷",
-            sourceCode: "https://github.com/maybesabin/Agency-Landing-Page",
-            livePreview: "https://revertex.vercel.app/"
-        },
-        {
-            title: "Organic Karnali",
-            description: "A fullstack e-commerce site with admin dashboard & checkout functionality",
-            icon: "🛒",
-            livePreview: "https://karnaliorganics.com/"
-        },
-        {
-            title: "SwiftOps",
-            description: "An AI SaaS-themed landing page",
-            icon: "🌐",
-            sourceCode: "https://github.com/maybesabin/SwiftOps",
-            livePreview: "https://swiftops.vercel.app/"
-        }
-    ];
-
     return (
-        <motion.div
-            initial={fadeUp.initial}
-            animate={fadeUp.animate}
-            transition={{ ...fadeUp.transition, delay: 0.8 }}
-            className="w-full flex flex-col items-start gap-3 mt-4"
+        <DivWrapper
+            title="projects"
+            delay={0.8}
         >
-            <h2 className="text-sm mb-1">projects</h2>
-
             <div className="flex flex-col items-start gap-4 w-full relative">
                 {projects.map((item, idx) => (
                     <motion.div
@@ -80,7 +47,7 @@ const Projects = () => {
                     </motion.div>
                 ))}
             </div>
-        </motion.div>
+        </DivWrapper>
     )
 }
 

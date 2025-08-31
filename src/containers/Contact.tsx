@@ -1,26 +1,17 @@
 "use client"
 
-import { fadeIn, fadeUp } from "../utils/animation"
+import { socials } from "@/data/data"
+import { fadeIn } from "../utils/animation"
 import { motion } from "framer-motion"
+import DivWrapper from "@/components/div-wrapper"
 
 const Contact = () => {
-    const socials = [
-        { title: "twitter/x", link: "https://x.com/sabinhamal_" },
-        { title: "github", link: "https://github.com/maybesabin" },
-        { title: "linkedin", link: "https://www.linkedin.com/in/sabinhamal/" },
-        { title: "instagram", link: "https://www.instagram.com/codeandlifts/" }
-    ]
-
     return (
-        <motion.div
-            initial={fadeUp.initial}
-            animate={fadeUp.animate}
-            transition={{ ...fadeUp.transition, delay: 0.9 }}
-            className="w-full"
+        <DivWrapper
+            delay={0.9}
+            title="contact"
         >
-            <h2 className="text-sm mt-4">contact</h2>
-
-            <div className="flex items-center gap-2 flex-wrap mt-2">
+            <div className="flex items-center gap-2 flex-wrap">
                 {socials.map((item, idx) => (
                     <motion.a
                         initial={fadeIn.initial}
@@ -35,7 +26,7 @@ const Contact = () => {
                     </motion.a>
                 ))}
             </div>
-        </motion.div>
+        </DivWrapper>
     )
 }
 

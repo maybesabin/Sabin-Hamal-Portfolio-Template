@@ -4,6 +4,7 @@ import { motion } from "framer-motion"
 import { fadeUp } from "../utils/animation"
 import { useEffect, useState } from "react"
 import { Cloud } from "lucide-react"
+import { about } from "@/data/data"
 
 const Header = () => {
     const [temperature, setTemperature] = useState<null | number>(null);
@@ -46,7 +47,7 @@ const Header = () => {
                 </div>
             }
             <div className="md:text-2xl text-base tracking-tight flex items-center gap-2">
-                i&apos;m <span className="font-semibold">sabin</span>
+                i&apos;m <span className="font-semibold lowercase">{about.name}</span>
             </div>
         </motion.div>
     )
